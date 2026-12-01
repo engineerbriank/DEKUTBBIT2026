@@ -15,6 +15,7 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
+  Timer,
   User,
   Users,
 } from "lucide-react";
@@ -36,7 +37,9 @@ const PRIMARY_NAV = [
 
 const MORE_NAV = [
   { to: "/units", label: "My Units", icon: BookOpen },
+  { to: "/classes", label: "Classes", icon: CalendarDays },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
+  { to: "/study-timer", label: "Study Timer", icon: Timer },
   { to: "/notifications", label: "Notifications", icon: Bell },
   { to: "/groups", label: "Study Groups", icon: Users },
 ] as const;

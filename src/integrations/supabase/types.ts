@@ -248,6 +248,59 @@ export type Database = {
         }
         Relationships: []
       }
+      class_events: {
+        Row: {
+          class_date: string
+          created_at: string
+          created_by: string | null
+          details: string
+          end_time: string
+          id: string
+          start_time: string
+          status: string
+          title: string
+          unit_id: string | null
+          updated_at: string
+          venue: string
+        }
+        Insert: {
+          class_date: string
+          created_at?: string
+          created_by?: string | null
+          details?: string
+          end_time: string
+          id?: string
+          start_time: string
+          status?: string
+          title: string
+          unit_id?: string | null
+          updated_at?: string
+          venue?: string
+        }
+        Update: {
+          class_date?: string
+          created_at?: string
+          created_by?: string | null
+          details?: string
+          end_time?: string
+          id?: string
+          start_time?: string
+          status?: string
+          title?: string
+          unit_id?: string | null
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_events_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exams: {
         Row: {
           content: Json
@@ -788,6 +841,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      study_sessions: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          elapsed_seconds: number
+          id: string
+          paused_at: string | null
+          started_at: string
+          status: string
+          subject: string
+          target_minutes: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          elapsed_seconds?: number
+          id?: string
+          paused_at?: string | null
+          started_at?: string
+          status?: string
+          subject: string
+          target_minutes?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          elapsed_seconds?: number
+          id?: string
+          paused_at?: string | null
+          started_at?: string
+          status?: string
+          subject?: string
+          target_minutes?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       timetable: {
         Row: {

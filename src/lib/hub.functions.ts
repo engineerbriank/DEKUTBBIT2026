@@ -81,7 +81,7 @@ export const adminListAssignments = createServerFn({ method: "GET" })
     const { data, error } = await admin
       .from("assignments")
       .select(
-        "id,title,description,due_date,weight_percent,status,created_at,unit:units(id,code,name)",
+        "id,unit_id,title,description,due_date,weight_percent,status,created_at,unit:units(id,code,name)",
       )
       .order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
@@ -129,6 +129,59 @@ export const createAssignment = createServerFn({ method: "POST" })
       });
     }
     return row;
+  });
+
+export const updateAssignment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    (input: {
+      id: string;
+      unitId: string;
+      title: string;
+      description?: string;
+      dueDate?: string;
+      weight?: number;
+      status: "draft" | "published";
+    }) => {
+      if (!input?.id) throw new Error("Assignment is required.");
+      if (!input.unitId) throw new Error("Select a unit.");
+      if (!input.title?.trim()) throw new Error("Enter a title.");
+      if (input.title.trim().length > 160) throw new Error("Keep the title under 160 characters.");
+      if ((input.description ?? "").length > 5000) throw new Error("Keep the details under 5,000 characters.");
+      if (input.weight !== undefined && (!Number.isInteger(input.weight) || input.weight < 0 || input.weight > 100)) {
+        throw new Error("Weight must be between 0 and 100 percent.");
+      }
+      return input;
+    },
+  )
+  .handler(async ({ data, context }) => {
+    const admin = await assertAdmin(context);
+    const { data: previous } = await admin
+      .from("assignments")
+      .select("status")
+      .eq("id", data.id)
+      .maybeSingle();
+    const { error } = await admin
+      .from("assignments")
+      .update({
+        unit_id: data.unitId,
+        title: data.title.trim(),
+        description: data.description?.trim() ?? "",
+        due_date: data.dueDate || null,
+        weight_percent: data.weight ?? 0,
+        status: data.status,
+      })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    if (previous?.status !== "published" && data.status === "published") {
+      await admin.from("notifications").insert({
+        kind: "assignment",
+        title: `New assignment: ${data.title.trim()}`,
+        body: data.dueDate ? `Due ${data.dueDate}` : "Check the assignments page for details",
+        link: "/assignments",
+      });
+    }
+    return { ok: true };
   });
 
 export const deleteAssignment = createServerFn({ method: "POST" })
@@ -945,7 +998,7 @@ export const updateProfilePhoto = createServerFn({ method: "POST" })
 export const getCalendar = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const [{ data: slots }, { data: assignments }] = await Promise.all([
+    const [{ data: slots }, { data: assignments }, { data: classEvents }] = await Promise.all([
       context.supabase
         .from("timetable")
         .select("id,day_of_week,start_time,end_time,venue,lecturer,unit:units(code,name)")
@@ -957,6 +1010,12 @@ export const getCalendar = createServerFn({ method: "GET" })
         .select("id,title,due_date,unit:units(code,name)")
         .eq("status", "published")
         .not("due_date", "is", null),
+      context.supabase
+        .from("class_events")
+        .select("id,title,details,class_date,start_time,end_time,venue,unit:units(code,name)")
+        .eq("status", "published")
+        .order("class_date")
+        .order("start_time"),
     ]);
-    return { slots: slots ?? [], assignments: assignments ?? [] };
+    return { slots: slots ?? [], assignments: assignments ?? [], classEvents: classEvents ?? [] };
   });

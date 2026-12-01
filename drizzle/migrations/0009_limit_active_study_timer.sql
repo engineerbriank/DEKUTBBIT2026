@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX study_sessions_one_running_per_user_idx ON public.study_sessions (user_id) WHERE status = 'running';

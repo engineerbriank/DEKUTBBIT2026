@@ -6,22 +6,26 @@ import { ClipboardList, FileText } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/AppShell";
+import { ResourceCard } from "@/components/ResourceCard";
+import { Button } from "@/components/ui/button";
+import { listResources } from "@/lib/catalog.functions";
 import { listAssignments, setAssignmentState, type AssignmentRow } from "@/lib/hub.functions";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/assignments")({
   head: () => ({
     meta: [
-      { title: "Assignments — BBITClassPoint" },
+      { title: "Assignments — StudyLyn" },
       {
         name: "description",
-        content: "Every published BBIT assignment with due dates, weighting and your own progress.",
+        content: "Published assignment briefs, downloadable files, due dates, and personal progress.",
       },
-      { property: "og:title", content: "Assignments — BBITClassPoint" },
+      { property: "og:title", content: "Assignments — StudyLyn" },
       {
         property: "og:description",
-        content: "Track BBIT assignment due dates and mark your progress.",
+        content: "Open assignment documents and track your deadlines and progress.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Assignments,
@@ -31,6 +35,7 @@ const FILTERS = ["All", "Pending", "Completed"] as const;
 
 function Assignments() {
   const fetchAssignments = useServerFn(listAssignments);
+  const fetchResources = useServerFn(listResources);
   const saveState = useServerFn(setAssignmentState);
   const queryClient = useQueryClient();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -38,6 +43,10 @@ function Assignments() {
   const { data, isLoading } = useQuery({
     queryKey: ["assignments"],
     queryFn: () => fetchAssignments(),
+  });
+  const { data: assignmentResources, isLoading: isLoadingResources } = useQuery({
+    queryKey: ["resources", "assignments"],
+    queryFn: () => fetchResources({ data: { categorySlug: "assignments" } }),
   });
 
   const mutate = useMutation({
@@ -60,19 +69,51 @@ function Assignments() {
 
   return (
     <AppShell title="Assignments" icon={<ClipboardList className="size-5" />}>
-      <div className="surface-card grid grid-cols-3 gap-1 p-1">
+      <section>
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold">Assignment files</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Published briefs and documents shared by your administrator.
+            </p>
+          </div>
+          <span className="shrink-0 text-xs text-muted-foreground">
+            {assignmentResources?.length ?? 0} files
+          </span>
+        </div>
+        {isLoadingResources ? (
+          <p className="mt-4 text-sm text-muted-foreground">Loading assignment files…</p>
+        ) : assignmentResources?.length ? (
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {assignmentResources.map((resource) => (
+              <ResourceCard key={resource.id} resource={resource} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-muted-foreground">
+            No assignment documents have been published yet.
+          </p>
+        )}
+      </section>
+
+      <section className="mt-8">
+        <div>
+          <h2 className="font-display text-lg font-semibold">Assignment tracker</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Mark each published assignment as not started, in progress, or completed.
+          </p>
+        </div>
+      <div className="surface-card mt-4 grid grid-cols-3 gap-1 p-1">
         {FILTERS.map((item) => (
-          <button
+          <Button
             key={item}
             type="button"
             onClick={() => setFilter(item)}
-            className={cn(
-              "rounded-xl py-2 text-xs font-semibold transition-colors",
-              filter === item ? "bg-accent text-accent-foreground" : "text-muted-foreground",
-            )}
+            variant={filter === item ? "default" : "ghost"}
+            size="sm"
           >
             {item}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -80,12 +121,12 @@ function Assignments() {
         <p className="mt-6 text-sm text-muted-foreground">Loading assignments…</p>
       ) : null}
       {!isLoading && rows.length === 0 ? (
-        <p className="mt-6 text-sm text-muted-foreground">
-          No assignments here yet. They appear as soon as an administrator publishes one.
+        <p className="mt-4 text-sm text-muted-foreground">
+          No assignments in this view. Published tasks will appear here with their due dates.
         </p>
       ) : null}
 
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-3 space-y-3">
         {rows.map((row) => (
           <li key={row.id} className="surface-card flex items-start gap-3 p-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
@@ -105,29 +146,31 @@ function Assignments() {
               ) : null}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {(["not_started", "pending", "completed"] as const).map((state) => (
-                  <button
+                  <Button
                     key={state}
                     type="button"
                     onClick={() => mutate.mutate({ id: row.id, state })}
-                    className={cn(
-                      "pill border transition-colors",
-                      row.state === state
-                        ? state === "completed"
-                          ? "border-transparent bg-success text-success-foreground"
+                    variant={
+                      row.state !== state
+                        ? "outline"
+                        : state === "completed"
+                          ? "default"
                           : state === "pending"
-                            ? "border-transparent bg-warning text-warning-foreground"
-                            : "border-transparent bg-secondary text-secondary-foreground"
-                        : "border-border bg-card text-muted-foreground",
-                    )}
+                            ? "secondary"
+                            : "ghost"
+                    }
+                    size="sm"
+                    disabled={mutate.isPending}
                   >
                     {LABELS[state]}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
           </li>
         ))}
       </ul>
+      </section>
     </AppShell>
   );
 }

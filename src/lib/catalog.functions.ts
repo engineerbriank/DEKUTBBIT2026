@@ -219,6 +219,13 @@ export const listResources = createServerFn({ method: "POST" })
         .maybeSingle();
       if (!category) return [];
       query = query.eq("category_id", category.id);
+    } else {
+      const { data: assignmentCategory } = await context.supabase
+        .from("categories")
+        .select("id")
+        .eq("slug", "assignments")
+        .maybeSingle();
+      if (assignmentCategory) query = query.neq("category_id", assignmentCategory.id);
     }
 
     const { data: rows, error } = await query;

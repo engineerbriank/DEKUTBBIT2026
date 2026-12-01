@@ -1,15 +1,16 @@
 import logoAsset from "@/assets/studylyn-logo.png";
 import brianAsset from "@/assets/brian-macharia.png";
-import linusAsset from "@/assets/linus-ezra.png";
-import calebAsset from "@/assets/caleb-ajiambo.png";
-import samuelAsset from "@/assets/samuel-murira.png";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  BookOpen,
   Code2,
-  FlaskConical,
+  Compass,
+  GraduationCap,
   Lightbulb,
-  Quote,
   Rocket,
+  ShieldCheck,
+  Target,
+  Users,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,17 +18,17 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — StudyLyn · DEKUT BBIT 2026 Hub" },
+      { title: "About StudyLyn — Learn. Connect. Grow. Succeed." },
       {
         name: "description",
         content:
-          "Built by students, for students. Meet Brian Macharia Kariuki and the team behind the DEKUT BBIT Student Platform.",
+          "StudyLyn brings academic resources, class information, assignments, and student connections together. Founded by Brian Macharia Kariuki at DEKUT, Kenya.",
       },
-      { property: "og:title", content: "About Us — StudyLyn · DEKUT BBIT 2026 Hub" },
+      { property: "og:title", content: "About StudyLyn — Learn. Connect. Grow. Succeed." },
       {
         property: "og:description",
         content:
-          "An idea. A student. A team. A platform. Meet the students who built and tested the DEKUT BBIT Student Platform.",
+          "The story, purpose, values, and vision behind StudyLyn, founded by Brian Macharia Kariuki.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -36,191 +37,260 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+const VALUES = [
+  {
+    title: "Student first",
+    body: "We begin with students’ real needs and shape the platform around their academic experience.",
+    icon: GraduationCap,
+  },
+  {
+    title: "Innovation",
+    body: "We use technology to solve everyday academic challenges in useful, practical ways.",
+    icon: Lightbulb,
+  },
+  {
+    title: "Accessibility",
+    body: "Important learning tools and information should be convenient to reach when students need them.",
+    icon: BookOpen,
+  },
+  {
+    title: "Collaboration",
+    body: "Learning becomes more meaningful when students can connect, communicate, and support one another.",
+    icon: Users,
+  },
+  {
+    title: "Integrity",
+    body: "We value transparency, responsibility, and trust in the way the platform serves its community.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Growth",
+    body: "We keep learning, listening, and improving as students’ needs evolve.",
+    icon: Rocket,
+  },
+];
+
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <header className="hero-gradient relative overflow-hidden text-primary-foreground">
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-14 pt-12 text-center sm:px-6">
-            <img
-              src={logoAsset}
-              alt="StudyLyn logo"
-              className="h-14 w-auto"
-            />
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-14 pt-12 text-center sm:px-6">
+          <img src={logoAsset} alt="StudyLyn logo" className="h-14 w-auto" />
           <span className="glass-tint mt-4 inline-flex rounded-full px-3 py-1 text-xs font-medium">
-            StudyLyn · DEKUT BBIT 2026 Hub
+            DEKUT BBIT 2026 Hub
           </span>
-          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">About Us</h1>
-          <p className="mt-3 text-base font-medium text-primary-foreground/90 sm:text-lg">
-            Built by students. For students.
+          <h1 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-5xl">
+            Learn. Connect. Grow. Succeed.
+          </h1>
+          <p className="mt-3 max-w-2xl text-base font-medium text-primary-foreground/90 sm:text-lg">
+            A student-focused academic platform, founded by Brian Macharia Kariuki in Kenya.
           </p>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
         <section className="surface-card mt-6 p-6 sm:p-8">
-          <h2 className="font-display text-xl font-semibold text-primary">Our Story</h2>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            An idea. A student. A team. A platform.
-          </p>
+          <p className="text-xs font-semibold uppercase text-primary">Our purpose</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold">One place for a more organised student life</h2>
           <p className="mt-4 text-sm leading-relaxed text-foreground/90 sm:text-base">
-            The DEKUT BBIT Student Platform started from a simple idea: create a smarter and more
-            organized digital space where BBIT students can easily access important class
-            information, resources, updates and communication.
+            StudyLyn is a student-focused academic platform built to make university learning more
+            organised, accessible, collaborative, and convenient. We believe every student deserves
+            access to the right academic resources, timely information, meaningful academic
+            connections, and tools that make the learning journey easier.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-foreground/90 sm:text-base">
-            What began as an idea became a working platform through planning, development, testing
-            and continuous improvement.
+            University life asks students to keep track of lecture timetables, assignments,
+            announcements, academic resources, examinations, group discussions, and deadlines.
+            When these details are scattered across different channels, staying organised and
+            informed becomes harder. StudyLyn brings these essential academic activities together
+            in one central digital platform.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-foreground/90 sm:text-base">
+            Our goal is simple: make academic life easier by connecting students, information, and
+            learning resources in one place.
           </p>
         </section>
 
-        <section className="mt-8">
-          <h2 className="font-display text-xl font-semibold text-primary">The Team</h2>
-
-          <article className="glass-panel mt-4 overflow-hidden">
-            <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
-              <img
-                src={brianAsset}
-                alt="Brian Macharia Kariuki"
-                className="size-36 shrink-0 self-center rounded-2xl object-cover shadow-lg ring-2 ring-white/40 sm:self-start"
-              />
-              <div className="min-w-0">
-                <h3 className="font-display text-lg font-bold">Brian Macharia Kariuki</h3>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-primary">
-                  <Code2 className="size-3.5" /> Founder · Lead Developer · Builder
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  Brian is the student behind the idea and development of the DEKUT BBIT Student
-                  Platform. As a BBIT student at Dedan Kimathi University of Technology, he saw an
-                  opportunity to make class management and student communication more organized
-                  through technology. He came up with the concept, planned the platform, designed
-                  its structure, developed the system and personally invested in bringing the
-                  project to life.
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  His interest goes beyond simply learning technology — he enjoys building
-                  practical systems, working smart and turning ideas into usable products.
-                </p>
-                <blockquote className="mt-4 flex gap-2 rounded-xl bg-secondary p-3 text-sm italic text-secondary-foreground">
-                  <Quote className="size-4 shrink-0 text-accent" />
-                  <span>
-                    “I didn’t want to just talk about an idea. I wanted to build it and let
-                    students actually use it.”
-                  </span>
-                </blockquote>
-              </div>
-            </div>
-          </article>
-
-          <article className="glass-panel mt-4 overflow-hidden">
-            <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
-              <img
-                src={linusAsset}
-                alt="Linus Ezra"
-                className="size-36 shrink-0 self-center rounded-2xl object-cover shadow-lg ring-2 ring-white/40 sm:self-start"
-              />
-              <div className="min-w-0">
-                <h3 className="font-display text-lg font-bold">Linus Ezra</h3>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-primary">
-                  <FlaskConical className="size-3.5" /> Contributor · Tester · Developer in Progress
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  Linus is a fellow DEKUT BBIT student with an interest in software development and
-                  data analytics. During the development of the platform, Linus helped by testing
-                  different parts of the system, sharing ideas and giving feedback on how the
-                  platform could be improved from a student’s perspective.
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                  His contribution represents an important part of the project: building, testing,
-                  learning and improving together.
-                </p>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="font-display text-xl font-semibold text-primary">Behind the Build</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Real users who challenged the platform and made it better.
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <ContributorCard
-              name="Caleb Ajiambo"
-              role="Reviewer · Tester · Feedback Contributor"
-              photo={calebAsset}
-              body="Caleb helped examine how the platform worked from a student’s point of view — testing features, identifying areas that could be improved and providing honest feedback. A platform becomes better when real users challenge it, test it and give honest feedback."
-            />
-            <ContributorCard
-              name="Samuel Murira"
-              role="Reviewer · Tester"
-              photo={samuelAsset}
-              body="Samuel contributed through testing and reviewing. His feedback provided another student perspective during development, helping identify things that could be made clearer, simpler and more useful for BBIT students."
-            />
+        <section className="mt-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase text-primary">01 · Why StudyLyn was created</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">A student’s experience became a reason to build</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              StudyLyn did not begin in a corporate office or a technology laboratory. It began
+              with the experience of university life and a simple question: could academic
+              information be easier to find, follow, and use?
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              After joining Dedan Kimathi University of Technology (DEKUT), Brian Macharia Kariuki,
+              a first-year Bachelor of Business Information Technology (BBIT) student, experienced
+              the familiar challenges of finding learning materials, following announcements,
+              keeping up with assignments, accessing past examination papers, and staying
+              connected with classmates. He saw that students needed more than scattered
+              documents and separate chat groups: they needed an organised academic home.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Rather than waiting for someone else to create that solution, Brian decided to begin
+              building one. With an interest in technology and self-taught website development, he
+              started with an idea and learned by making it real. Planning, experimenting,
+              troubleshooting, and continuing development alongside university studies all became
+              part of the work. The journey included technical challenges and late nights, but the
+              purpose remained steady: build something useful for students.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              StudyLyn grew from that determination into a platform for bringing class information,
+              resources, communication, and study tools into one clearer experience. It reflects a
+              belief Brian continues to carry: students do not have to wait until graduation to
+              create meaningful solutions. An idea can start with one person who notices a problem,
+              chooses to learn, and keeps working toward a better answer.
+            </p>
           </div>
         </section>
 
-        <section className="surface-card mt-8 p-6 text-center sm:p-8">
-          <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent/10 text-accent">
-            <Rocket className="size-6" />
-          </span>
-          <h2 className="mt-4 font-display text-xl font-semibold text-primary">
-            More Than a Class Platform
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-foreground/90 sm:text-base">
-            This project is more than a website. It is an example of what students can build when
-            technology is used to solve real problems around them.
-          </p>
-          <p className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            <Lightbulb className="size-3.5" />
-            Designed, developed and continuously improved by DEKUT BBIT students
-          </p>
+        <section className="glass-panel mt-8 overflow-hidden">
+          <div className="grid gap-6 p-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:p-7">
+            <img
+              src={brianAsset}
+              alt="Brian Macharia Kariuki, founder of StudyLyn"
+              className="mx-auto aspect-square w-full max-w-[220px] rounded-xl object-cover ring-1 ring-border sm:mx-0"
+            />
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary">
+                <Code2 className="size-4" /> Founder · Builder
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-semibold">Brian Macharia Kariuki</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                BBIT student at Dedan Kimathi University of Technology · Kenya
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-foreground/90">
+                Brian is the founder and builder behind StudyLyn. His interest in technology grew
+                into a desire to make digital products that address real, everyday needs. As a
+                student, he saw how the effort of searching for class notes, tracking deadlines,
+                and keeping up with changing information could make university life less
+                manageable. He began developing StudyLyn to bring those pieces closer together.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+                Building while studying required persistence, curiosity, and a willingness to learn
+                through each challenge. Brian planned the idea, explored how it could work, taught
+                himself the web-development skills he needed, and kept improving the platform with
+                its students in mind. StudyLyn represents his belief that meaningful innovation can
+                begin before someone has every answer or every resource: start with what you have,
+                learn along the way, and make something that helps.
+              </p>
+              <blockquote className="mt-4 border-l-2 border-primary pl-4 text-sm italic text-muted-foreground">
+                “Don’t wait until you have everything figured out to start building. Start with
+                what you have, learn along the way, and create something that makes a difference.”
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 grid gap-8 md:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase text-primary">02 · What we do</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Make academic information easier to use</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              StudyLyn provides a central place for students to find published learning resources,
+              follow class schedules and announcements, keep assignment progress visible, prepare
+              with exam tools, and connect through study groups. Personal study sessions help
+              students give focused time to learning and see their own progress.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase text-primary">03 · Who we serve</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">A home for the DEKUT BBIT 2026 community</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              StudyLyn is built around the needs of students who want clearer access to academic
+              information and a more connected learning experience. It aims to help students spend
+              less effort searching across disconnected channels and more effort learning,
+              collaborating, and preparing for what comes next.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase text-primary">04 · What makes StudyLyn different</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Built around real student needs</h2>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              ["Connected", "Resources, schedules, assignments, notices, and student communities belong in one organised experience."],
+              ["Practical", "The platform focuses on everyday academic tasks students already need to manage."],
+              ["Collaborative", "Students can find ways to study and communicate together, not just collect files."],
+              ["Growing", "StudyLyn is a continuing project, shaped by learning, feedback, and changing student needs."],
+            ].map(([title, body]) => (
+              <article key={title} className="surface-card p-4">
+                <h3 className="font-display text-base font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase text-primary">05 · Our values</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Principles that guide the work</h2>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {VALUES.map(({ title, body, icon: Icon }) => (
+              <article key={title} className="surface-card p-4">
+                <Icon className="size-5 text-primary" />
+                <h3 className="mt-3 font-display text-base font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10 grid gap-8 md:grid-cols-2">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary">
+              <Compass className="size-4" /> 06 · Looking ahead
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">A long-term learning ecosystem</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              StudyLyn’s vision is to move beyond disconnected ways of sharing academic information
+              toward an integrated digital environment where students can manage more of their
+              university learning experience. The work ahead is to keep improving the academic
+              tools, strengthen student communities, and respond to genuine educational needs.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Building a meaningful platform is continuous work. StudyLyn is committed to
+              listening, learning, and improving as the community grows.
+            </p>
+          </div>
+          <div>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase text-primary">
+              <Target className="size-4" /> 07 · Our promise
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Purpose beyond a student website</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              We are here to make academic information easier to access, learning more
+              collaborative, communication more organised, and student life more manageable.
+              StudyLyn is built on a simple belief: when students have access to the right
+              information, the right tools, and the right community, they have a better opportunity
+              to succeed.
+            </p>
+          </div>
+        </section>
+
+        <section className="surface-card mt-10 p-6 text-center sm:p-8">
+          <Rocket className="mx-auto size-7 text-primary" />
+          <h2 className="mt-3 font-display text-2xl font-semibold">StudyLyn</h2>
+          <p className="mt-2 text-sm font-semibold text-primary">Learn. Connect. Grow. Succeed.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Built with purpose. Inspired by students. Designed for the future of learning.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Founded by Brian Macharia Kariuki · Kenya</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button
-              asChild
-              size="lg"
-              className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
-            >
-              <Link to="/auth">Join the platform</Link>
+            <Button asChild size="lg">
+              <Link to="/auth">Join StudyLyn</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Button asChild size="lg" variant="outline">
               <Link to="/">Back to home</Link>
             </Button>
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        StudyLyn · DEKUT BBIT 2026 Hub
-      </footer>
-    </div>
-  );
-}
-
-function ContributorCard({
-  name,
-  role,
-  photo,
-  body,
-}: {
-  name: string;
-  role: string;
-  photo: string;
-  body: string;
-}) {
-  return (
-    <div className="surface-card p-5 transition-transform hover:-translate-y-1">
-      <div className="flex items-center gap-3">
-        <img
-          src={photo}
-          alt={name}
-          className="size-10 shrink-0 rounded-full object-cover shadow ring-2 ring-white/40"
-        />
-        <div className="min-w-0">
-          <h3 className="font-display text-base font-bold">{name}</h3>
-          <p className="mt-0.5 text-xs font-semibold text-primary">{role}</p>
-        </div>
-      </div>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
   );
 }
