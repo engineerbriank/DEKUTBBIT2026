@@ -19,7 +19,14 @@ async function assertAdmin(context: { supabase: any; userId: string }) {
  */
 export async function archiveRow(
   context: { supabase: any; userId: string },
-  table: "resources" | "units" | "announcements" | "timetable" | "quick_links" | "assignments",
+  table:
+    | "resources"
+    | "units"
+    | "announcements"
+    | "timetable"
+    | "quick_links"
+    | "assignments"
+    | "class_events",
   id: string,
   labelFrom: (row: Record<string, any>) => string,
 ) {
@@ -765,7 +772,15 @@ export const restoreArchivedRecord = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!entry) throw new Error("That deleted item is no longer available.");
-    const allowed = ["resources", "units", "announcements", "timetable", "quick_links", "assignments"];
+    const allowed = [
+      "resources",
+      "units",
+      "announcements",
+      "timetable",
+      "quick_links",
+      "assignments",
+      "class_events",
+    ];
     if (!allowed.includes(entry.table_name)) throw new Error("This item cannot be restored.");
     const { error: insertError } = await supabaseAdmin
       .from(entry.table_name as never)

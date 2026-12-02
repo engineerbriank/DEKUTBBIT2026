@@ -20,11 +20,13 @@ import { Route as AuthenticatedAnnouncementsRouteImport } from './routes/_authen
 import { Route as AuthenticatedAssignmentsRouteImport } from './routes/_authenticated/assignments'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedClassRepRouteImport } from './routes/_authenticated/class-rep'
+import { Route as AuthenticatedClassesRouteImport } from './routes/_authenticated/classes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedExamRouteImport } from './routes/_authenticated/exam'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedResourcesRouteImport } from './routes/_authenticated/resources'
+import { Route as AuthenticatedStudyTimerRouteImport } from './routes/_authenticated/study-timer'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated/timetable'
 import { Route as AuthenticatedGroupsIndexRouteImport } from './routes/_authenticated/groups.index'
 import { Route as AuthenticatedGroupsGroupIdRouteImport } from './routes/_authenticated/groups.$groupId'
@@ -91,6 +93,11 @@ const AuthenticatedClassRepRoute = AuthenticatedClassRepRouteImport.update({
   path: '/class-rep',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedClassesRoute = AuthenticatedClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -115,6 +122,11 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
 const AuthenticatedResourcesRoute = AuthenticatedResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStudyTimerRoute = AuthenticatedStudyTimerRouteImport.update({
+  id: '/study-timer',
+  path: '/study-timer',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTimetableRoute = AuthenticatedTimetableRouteImport.update({
@@ -178,11 +190,13 @@ export interface FileRoutesByFullPath {
   '/assignments': typeof AuthenticatedAssignmentsRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/class-rep': typeof AuthenticatedClassRepRoute
+  '/classes': typeof AuthenticatedClassesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/exam': typeof AuthenticatedExamRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/resources': typeof AuthenticatedResourcesRoute
+  '/study-timer': typeof AuthenticatedStudyTimerRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/groups/$groupId': typeof AuthenticatedGroupsGroupIdRoute
   '/units/$code': typeof AuthenticatedUnitsCodeRoute
@@ -204,11 +218,13 @@ export interface FileRoutesByTo {
   '/assignments': typeof AuthenticatedAssignmentsRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/class-rep': typeof AuthenticatedClassRepRoute
+  '/classes': typeof AuthenticatedClassesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/exam': typeof AuthenticatedExamRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/resources': typeof AuthenticatedResourcesRoute
+  '/study-timer': typeof AuthenticatedStudyTimerRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/groups/$groupId': typeof AuthenticatedGroupsGroupIdRoute
   '/units/$code': typeof AuthenticatedUnitsCodeRoute
@@ -232,11 +248,13 @@ export interface FileRoutesById {
   '/_authenticated/assignments': typeof AuthenticatedAssignmentsRoute
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/class-rep': typeof AuthenticatedClassRepRoute
+  '/_authenticated/classes': typeof AuthenticatedClassesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/exam': typeof AuthenticatedExamRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/resources': typeof AuthenticatedResourcesRoute
+  '/_authenticated/study-timer': typeof AuthenticatedStudyTimerRoute
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
   '/_authenticated/groups/$groupId': typeof AuthenticatedGroupsGroupIdRoute
   '/_authenticated/units/$code': typeof AuthenticatedUnitsCodeRoute
@@ -260,11 +278,13 @@ export interface FileRouteTypes {
     | '/assignments'
     | '/calendar'
     | '/class-rep'
+    | '/classes'
     | '/dashboard'
     | '/exam'
     | '/notifications'
     | '/profile'
     | '/resources'
+    | '/study-timer'
     | '/timetable'
     | '/groups/$groupId'
     | '/units/$code'
@@ -286,11 +306,13 @@ export interface FileRouteTypes {
     | '/assignments'
     | '/calendar'
     | '/class-rep'
+    | '/classes'
     | '/dashboard'
     | '/exam'
     | '/notifications'
     | '/profile'
     | '/resources'
+    | '/study-timer'
     | '/timetable'
     | '/groups/$groupId'
     | '/units/$code'
@@ -313,11 +335,13 @@ export interface FileRouteTypes {
     | '/_authenticated/assignments'
     | '/_authenticated/calendar'
     | '/_authenticated/class-rep'
+    | '/_authenticated/classes'
     | '/_authenticated/dashboard'
     | '/_authenticated/exam'
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
     | '/_authenticated/resources'
+    | '/_authenticated/study-timer'
     | '/_authenticated/timetable'
     | '/_authenticated/groups/$groupId'
     | '/_authenticated/units/$code'
@@ -420,6 +444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClassRepRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/classes': {
+      id: '/_authenticated/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof AuthenticatedClassesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -453,6 +484,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof AuthenticatedResourcesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/study-timer': {
+      id: '/_authenticated/study-timer'
+      path: '/study-timer'
+      fullPath: '/study-timer'
+      preLoaderRoute: typeof AuthenticatedStudyTimerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/timetable': {
@@ -528,11 +566,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssignmentsRoute: typeof AuthenticatedAssignmentsRoute
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedClassRepRoute: typeof AuthenticatedClassRepRoute
+  AuthenticatedClassesRoute: typeof AuthenticatedClassesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedExamRoute: typeof AuthenticatedExamRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedResourcesRoute: typeof AuthenticatedResourcesRoute
+  AuthenticatedStudyTimerRoute: typeof AuthenticatedStudyTimerRoute
   AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
   AuthenticatedGroupsGroupIdRoute: typeof AuthenticatedGroupsGroupIdRoute
   AuthenticatedUnitsCodeRoute: typeof AuthenticatedUnitsCodeRoute
@@ -547,11 +587,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAssignmentsRoute: AuthenticatedAssignmentsRoute,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedClassRepRoute: AuthenticatedClassRepRoute,
+  AuthenticatedClassesRoute: AuthenticatedClassesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedExamRoute: AuthenticatedExamRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedResourcesRoute: AuthenticatedResourcesRoute,
+  AuthenticatedStudyTimerRoute: AuthenticatedStudyTimerRoute,
   AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
   AuthenticatedGroupsGroupIdRoute: AuthenticatedGroupsGroupIdRoute,
   AuthenticatedUnitsCodeRoute: AuthenticatedUnitsCodeRoute,

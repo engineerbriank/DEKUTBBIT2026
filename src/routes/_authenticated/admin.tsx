@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import {
   BookOpen,
   CalendarDays,
+  ClipboardList,
   FileStack,
   Link2,
   Loader2,
@@ -29,7 +30,17 @@ import {
   adminReviewStudyGroup,
   createQuickLink,
   deleteQuickLink,
+  adminListAssignments,
+  createAssignment,
+  deleteAssignment,
+  updateAssignment,
 } from "@/lib/hub.functions";
+import {
+  adminListClassEvents,
+  deleteClassEvent,
+  saveClassEvent,
+  setClassEventStatus,
+} from "@/lib/class-events.functions";
 import {
   regenerateMemberCode,
   adminHasOwner,
@@ -75,6 +86,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
       },
       { property: "og:title", content: "Admin — BBITClassPoint" },
       { property: "og:description", content: "Administrator tools for BBITClassPoint." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminPage,
@@ -165,6 +178,12 @@ function AdminPage() {
           <TabsTrigger value="timetable" className="gap-2 rounded-xl">
             <CalendarDays className="size-4" /> Timetable
           </TabsTrigger>
+          <TabsTrigger value="classes" className="gap-2 rounded-xl">
+            <CalendarDays className="size-4" /> Dated Classes
+          </TabsTrigger>
+          <TabsTrigger value="assignments" className="gap-2 rounded-xl">
+            <ClipboardList className="size-4" /> Assignments
+          </TabsTrigger>
           <TabsTrigger value="announcements" className="gap-2 rounded-xl">
             <Megaphone className="size-4" /> Announcements
           </TabsTrigger>
@@ -194,6 +213,12 @@ function AdminPage() {
         </TabsContent>
         <TabsContent value="timetable">
           <TimetableSection />
+        </TabsContent>
+        <TabsContent value="classes">
+          <ClassEventsAdminSection />
+        </TabsContent>
+        <TabsContent value="assignments">
+          <AssignmentAdminSection />
         </TabsContent>
         <TabsContent value="announcements">
           <AnnouncementsSection />
@@ -225,6 +250,7 @@ const ARCHIVE_LABELS: Record<string, string> = {
   timetable: "Class",
   quick_links: "Quick link",
   assignments: "Assignment",
+  class_events: "Dated class",
 };
 
 function RecycleBinSection() {
@@ -1304,6 +1330,369 @@ function TimetableSection() {
         </Button>
       </form>
     </section>
+  );
+}
+
+type ClassEventValues = {
+  id?: string;
+  unitId?: string;
+  title: string;
+  details: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  venue: string;
+  status: "draft" | "published";
+};
+
+type ClassEventAdminRow = {
+  id: string;
+  unit_id: string | null;
+  title: string;
+  details: string;
+  class_date: string;
+  start_time: string;
+  end_time: string;
+  venue: string;
+  status: string;
+};
+
+function todayDateValue() {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function AssignmentAdminSection() {
+  const queryClient = useQueryClient();
+  const fetchUnits = useServerFn(listUnits);
+  const fetchAssignments = useServerFn(adminListAssignments);
+  const create = useServerFn(createAssignment);
+  const update = useServerFn(updateAssignment);
+  const remove = useServerFn(deleteAssignment);
+  const { data: units } = useQuery({ queryKey: ["units"], queryFn: () => fetchUnits() });
+  const { data: assignments, isLoading } = useQuery({
+    queryKey: ["admin-assignments"],
+    queryFn: () => fetchAssignments(),
+  });
+  const [form, setForm] = useState({
+    unitId: "",
+    title: "",
+    description: "",
+    dueDate: "",
+    weight: 0,
+    status: "draft",
+  });
+
+  async function saveAssignmentStatus(row: NonNullable<typeof assignments>[number], status: "draft" | "published") {
+    try {
+      await update({
+        data: {
+          id: row.id,
+          unitId: row.unit_id,
+          title: row.title,
+          description: row.description,
+          ...(row.due_date ? { dueDate: row.due_date } : {}),
+          weight: row.weight_percent,
+          status,
+        },
+      });
+      await queryClient.invalidateQueries();
+      toast.success(status === "published" ? "Assignment published" : "Assignment moved to drafts");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not update assignment");
+    }
+  }
+
+  return (
+    <section className="surface-card mt-8 p-5">
+      <h2 className="font-display text-lg font-semibold">Assignment publishing</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Publish structured tasks with a unit, due date, and weight. Assignment-category documents appear alongside them for students.
+      </p>
+      <form
+        className="mt-4 grid gap-3 sm:grid-cols-2"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          try {
+            await create({ data: { ...form, weight: Number(form.weight) } });
+            setForm({ unitId: "", title: "", description: "", dueDate: "", weight: 0, status: "draft" });
+            await queryClient.invalidateQueries();
+            toast.success("Assignment saved");
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not save assignment");
+          }
+        }}
+      >
+        <select
+          required
+          aria-label="Assignment unit"
+          className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+          value={form.unitId}
+          onChange={(event) => setForm({ ...form, unitId: event.target.value })}
+        >
+          <option value="">Choose unit</option>
+          {(units ?? []).map((unit) => <option key={unit.id} value={unit.id}>{unit.code} · {unit.name}</option>)}
+        </select>
+        <Input required maxLength={160} placeholder="Assignment title" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} />
+        <Textarea className="sm:col-span-2" maxLength={5000} placeholder="Instructions or details" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} />
+        <div>
+          <Label htmlFor="assignment-due-date">Due date</Label>
+          <Input id="assignment-due-date" type="date" className="mt-1" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} />
+        </div>
+        <div>
+          <Label htmlFor="assignment-weight">Weight (%)</Label>
+          <Input id="assignment-weight" type="number" min={0} max={100} className="mt-1" value={form.weight} onChange={(event) => setForm({ ...form, weight: Number(event.target.value) })} />
+        </div>
+        <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+          <select
+            aria-label="Assignment visibility"
+            className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+            value={form.status}
+            onChange={(event) => setForm({ ...form, status: event.target.value })}
+          >
+            <option value="draft">Save as draft</option>
+            <option value="published">Publish now</option>
+          </select>
+          <Button type="submit">Save assignment</Button>
+        </div>
+      </form>
+
+      <h3 className="mt-8 border-t border-border pt-5 text-sm font-semibold">Existing assignments</h3>
+      {isLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading assignments…</p> : null}
+      <ul className="mt-3 divide-y divide-border">
+        {(assignments ?? []).map((row) => (
+          <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{row.title}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {row.unit?.code ?? "Unit"} · {row.due_date ? `Due ${row.due_date}` : "No due date"} · {row.status}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <Button
+                size="sm"
+                variant={row.status === "published" ? "secondary" : "outline"}
+                onClick={() => saveAssignmentStatus(row, row.status === "published" ? "draft" : "published")}
+              >
+                {row.status === "published" ? "Unpublish" : "Publish"}
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={`Delete ${row.title}`}
+                onClick={async () => {
+                  try {
+                    await remove({ data: { id: row.id } });
+                    await queryClient.invalidateQueries();
+                    toast.success("Assignment moved to Recycle Bin");
+                  } catch (error) {
+                    toast.error(error instanceof Error ? error.message : "Could not delete assignment");
+                  }
+                }}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {!isLoading && !assignments?.length ? <p className="mt-3 text-sm text-muted-foreground">No structured assignments yet.</p> : null}
+    </section>
+  );
+}
+
+function ClassEventsAdminSection() {
+  const queryClient = useQueryClient();
+  const fetchEvents = useServerFn(adminListClassEvents);
+  const fetchUnits = useServerFn(listUnits);
+  const save = useServerFn(saveClassEvent);
+  const setStatus = useServerFn(setClassEventStatus);
+  const remove = useServerFn(deleteClassEvent);
+  const { data: events, isLoading } = useQuery({
+    queryKey: ["admin-class-events"],
+    queryFn: () => fetchEvents(),
+  });
+  const { data: units } = useQuery({ queryKey: ["units"], queryFn: () => fetchUnits() });
+  const [form, setForm] = useState<ClassEventValues>(() => ({
+    unitId: "",
+    title: "",
+    details: "",
+    date: todayDateValue(),
+    startTime: "08:00",
+    endTime: "10:00",
+    venue: "",
+    status: "draft",
+  }));
+
+  const refresh = async () => queryClient.invalidateQueries();
+  const updateOne = async (values: ClassEventValues) => {
+    await save({ data: values });
+    await refresh();
+    toast.success("Class details saved");
+  };
+
+  return (
+    <section className="surface-card mt-8 p-5">
+      <h2 className="font-display text-lg font-semibold">Dated class publishing</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Add an individual session with its date, time, venue, details, and optional unit. Drafts remain private until published.
+      </p>
+      <form
+        className="mt-4 grid gap-3 sm:grid-cols-2"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          try {
+            await updateOne(form);
+            setForm({ ...form, title: "", details: "", venue: "", status: "draft" });
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not save class");
+          }
+        }}
+      >
+        <Input required maxLength={160} placeholder="Class title" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} />
+        <select
+          aria-label="Class unit"
+          className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+          value={form.unitId ?? ""}
+          onChange={(event) => setForm({ ...form, unitId: event.target.value })}
+        >
+          <option value="">No linked unit</option>
+          {(units ?? []).map((unit) => <option key={unit.id} value={unit.id}>{unit.code} · {unit.name}</option>)}
+        </select>
+        <div>
+          <Label htmlFor="dated-class-date">Date</Label>
+          <Input id="dated-class-date" className="mt-1" type="date" required value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="dated-class-start">Starts</Label>
+            <Input id="dated-class-start" className="mt-1" type="time" required value={form.startTime} onChange={(event) => setForm({ ...form, startTime: event.target.value })} />
+          </div>
+          <div>
+            <Label htmlFor="dated-class-end">Ends</Label>
+            <Input id="dated-class-end" className="mt-1" type="time" required value={form.endTime} onChange={(event) => setForm({ ...form, endTime: event.target.value })} />
+          </div>
+        </div>
+        <Input maxLength={180} placeholder="Venue" value={form.venue} onChange={(event) => setForm({ ...form, venue: event.target.value })} />
+        <select
+          aria-label="Class visibility"
+          className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+          value={form.status}
+          onChange={(event) => setForm({ ...form, status: event.target.value as ClassEventValues["status"] })}
+        >
+          <option value="draft">Save as draft</option>
+          <option value="published">Publish now</option>
+        </select>
+        <Textarea className="sm:col-span-2" maxLength={5000} placeholder="Class details or notes for students" value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} />
+        <Button type="submit" className="sm:w-fit">Save dated class</Button>
+      </form>
+
+      <h3 className="mt-8 border-t border-border pt-5 text-sm font-semibold">Existing dated classes</h3>
+      {isLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading dated classes…</p> : null}
+      <div className="mt-3 space-y-3">
+        {(events ?? []).map((event) => (
+          <ClassEventEditor
+            key={event.id}
+            event={event as ClassEventAdminRow}
+            units={units ?? []}
+            onSave={updateOne}
+            onStatusChange={async (status) => {
+              try {
+                await setStatus({ data: { id: event.id, status } });
+                await refresh();
+                toast.success(status === "published" ? "Class published" : "Class moved to drafts");
+              } catch (error) {
+                toast.error(error instanceof Error ? error.message : "Could not update class");
+              }
+            }}
+            onDelete={async () => {
+              try {
+                await remove({ data: { id: event.id } });
+                await refresh();
+                toast.success("Class moved to Recycle Bin");
+              } catch (error) {
+                toast.error(error instanceof Error ? error.message : "Could not delete class");
+              }
+            }}
+          />
+        ))}
+      </div>
+      {!isLoading && !events?.length ? <p className="mt-3 text-sm text-muted-foreground">No dated classes have been added.</p> : null}
+    </section>
+  );
+}
+
+function ClassEventEditor({
+  event,
+  units,
+  onSave,
+  onStatusChange,
+  onDelete,
+}: {
+  event: ClassEventAdminRow;
+  units: Array<{ id: string; code: string; name: string }>;
+  onSave: (values: ClassEventValues) => Promise<void>;
+  onStatusChange: (status: "draft" | "published") => Promise<void>;
+  onDelete: () => Promise<void>;
+}) {
+  const [values, setValues] = useState({
+    unitId: event.unit_id ?? "",
+    title: event.title,
+    details: event.details,
+    date: event.class_date,
+    startTime: event.start_time.slice(0, 5),
+    endTime: event.end_time.slice(0, 5),
+    venue: event.venue,
+  });
+  const [saving, setSaving] = useState(false);
+  const status: "draft" | "published" = event.status === "published" ? "published" : "draft";
+
+  return (
+    <form
+      className="rounded-lg border border-border p-4"
+      onSubmit={async (submitEvent) => {
+        submitEvent.preventDefault();
+        setSaving(true);
+        try {
+          await onSave({ ...values, id: event.id, status });
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : "Could not save class details");
+        } finally {
+          setSaving(false);
+        }
+      }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-semibold">{event.title}</p>
+        <span className="text-xs text-muted-foreground">{status}</span>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <Input required maxLength={160} aria-label="Class title" value={values.title} onChange={(e) => setValues({ ...values, title: e.target.value })} />
+        <select aria-label="Class unit" className="h-10 rounded-md border border-input bg-card px-3 text-sm" value={values.unitId} onChange={(e) => setValues({ ...values, unitId: e.target.value })}>
+          <option value="">No linked unit</option>
+          {units.map((unit) => <option key={unit.id} value={unit.id}>{unit.code} · {unit.name}</option>)}
+        </select>
+        <Input aria-label="Class date" type="date" required value={values.date} onChange={(e) => setValues({ ...values, date: e.target.value })} />
+        <div className="grid grid-cols-2 gap-2">
+          <Input aria-label="Start time" type="time" required value={values.startTime} onChange={(e) => setValues({ ...values, startTime: e.target.value })} />
+          <Input aria-label="End time" type="time" required value={values.endTime} onChange={(e) => setValues({ ...values, endTime: e.target.value })} />
+        </div>
+        <Input aria-label="Venue" maxLength={180} value={values.venue} onChange={(e) => setValues({ ...values, venue: e.target.value })} />
+        <Textarea aria-label="Class details" className="sm:row-span-2" maxLength={5000} value={values.details} onChange={(e) => setValues({ ...values, details: e.target.value })} />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button type="submit" size="sm" variant="outline" disabled={saving}>Save changes</Button>
+        <Button type="button" size="sm" variant={status === "published" ? "secondary" : "default"} onClick={() => void onStatusChange(status === "published" ? "draft" : "published")}>
+          {status === "published" ? "Unpublish" : "Publish"}
+        </Button>
+        <Button type="button" size="icon" variant="ghost" aria-label={`Delete ${event.title}`} onClick={() => void onDelete()}>
+          <Trash2 className="size-4" />
+        </Button>
+      </div>
+    </form>
   );
 }
 

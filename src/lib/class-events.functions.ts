@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { validateClassDate, validateClassTimeRange } from "./class-event-policy";
+import { archiveRow } from "./admin.functions";
 
 async function assertAdministrator(context: { supabase: any; userId: string }) {
   const { data, error } = await context.supabase
@@ -112,6 +113,7 @@ export const deleteClassEvent = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     await assertAdministrator(context);
+    await archiveRow(context, "class_events", data.id, (row) => row["title"] ?? "Class");
     const { error } = await context.supabase.from("class_events").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
