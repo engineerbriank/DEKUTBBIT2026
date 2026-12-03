@@ -16,13 +16,15 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/_authenticated/exam")({
   head: () => ({
     meta: [
-      { title: "Exam Generator — BBITClassPoint" },
+      { title: "Practice Exam Generator — StudyLyn" },
       {
         name: "description",
-        content: "Generate a real practice exam from your unit material and download it as a PDF.",
+        content: "Generate a practice exam from your unit material and download the paper as a PDF.",
       },
-      { property: "og:title", content: "Exam Generator — BBITClassPoint" },
-      { property: "og:description", content: "AI-written practice papers with downloadable PDFs." },
+      { property: "og:title", content: "Practice Exam Generator — StudyLyn" },
+      { property: "og:description", content: "Generate and download practice exam papers from your course material." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ExamPage,

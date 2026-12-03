@@ -31,16 +31,18 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — BBITClassPoint" },
+      { title: "Profile — StudyLyn" },
       {
         name: "description",
-        content: "Your BBITClassPoint account, study groups and class quick links.",
+        content: "Your StudyLyn account, study groups, phone settings, and class quick links.",
       },
-      { property: "og:title", content: "Profile — BBITClassPoint" },
+      { property: "og:title", content: "Profile — StudyLyn" },
       {
         property: "og:description",
-        content: "Manage your account and open your class quick links.",
+        content: "Manage your account and open your DEKUT BBIT quick links.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Profile,

@@ -20,16 +20,18 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/_authenticated/groups/")({
   head: () => ({
     meta: [
-      { title: "Study Groups — BBITClassPoint" },
+      { title: "Study Groups — StudyLyn" },
       {
         name: "description",
-        content: "Create or join a real BBIT study group and see who is in it.",
+        content: "Create or join a DEKUT BBIT study group and see who is in it.",
       },
-      { property: "og:title", content: "Study Groups — BBITClassPoint" },
+      { property: "og:title", content: "Study Groups — StudyLyn" },
       {
         property: "og:description",
-        content: "Create or join BBIT study groups with a share code.",
+        content: "Create or join DEKUT BBIT study groups with a share code.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Groups,

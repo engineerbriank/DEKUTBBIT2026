@@ -12,13 +12,15 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 export const Route = createFileRoute("/_authenticated/units/$code")({
   head: () => ({
     meta: [
-      { title: "Unit material — BBITClassPoint" },
+      { title: "Unit Material — StudyLyn" },
       {
         name: "description",
-        content: "All published notes, slides and papers for this BBIT unit.",
+        content: "Published notes, slides, and papers for this DEKUT BBIT unit.",
       },
-      { property: "og:title", content: "Unit material — BBITClassPoint" },
-      { property: "og:description", content: "Open and download real course files for this unit." },
+      { property: "og:title", content: "Unit Material — StudyLyn" },
+      { property: "og:description", content: "Open and download published course files for your unit." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: UnitPage,

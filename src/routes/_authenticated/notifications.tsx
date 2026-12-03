@@ -10,13 +10,15 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/notifications")({
   head: () => ({
     meta: [
-      { title: "Notifications — BBITClassPoint" },
+      { title: "Notifications — StudyLyn" },
       {
         name: "description",
-        content: "New notes, classes, assignments and announcements as they are published.",
+        content: "New notes, classes, assignments, and announcements as they are published.",
       },
-      { property: "og:title", content: "Notifications — BBITClassPoint" },
-      { property: "og:description", content: "Everything newly published for your BBIT class." },
+      { property: "og:title", content: "Notifications — StudyLyn" },
+      { property: "og:description", content: "Everything newly published for your DEKUT BBIT class." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Notifications,

@@ -14,10 +14,12 @@ const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frid
 export const Route = createFileRoute("/_authenticated/timetable")({
   head: () => ({
     meta: [
-      { title: "Timetable — BBITClassPoint" },
-      { name: "description", content: "The published BBIT class timetable, day by day." },
-      { property: "og:title", content: "Timetable — BBITClassPoint" },
-      { property: "og:description", content: "See when and where each BBIT unit meets." },
+      { title: "Weekly Timetable — StudyLyn" },
+      { name: "description", content: "View the published weekly DEKUT BBIT class timetable by day." },
+      { property: "og:title", content: "Weekly Timetable — StudyLyn" },
+      { property: "og:description", content: "See when and where each weekly BBIT unit meets." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Timetable,

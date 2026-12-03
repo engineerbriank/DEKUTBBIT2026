@@ -8,10 +8,12 @@ import { listAnnouncements } from "@/lib/catalog.functions";
 export const Route = createFileRoute("/_authenticated/announcements")({
   head: () => ({
     meta: [
-      { title: "Announcements — BBITClassPoint" },
-      { name: "description", content: "Class announcements published by the BBIT administrator." },
-      { property: "og:title", content: "Announcements — BBITClassPoint" },
+      { title: "Class Announcements — StudyLyn" },
+      { name: "description", content: "Class announcements published for the DEKUT BBIT 2026 community." },
+      { property: "og:title", content: "Class Announcements — StudyLyn" },
       { property: "og:description", content: "Stay up to date with class notices and deadlines." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Announcements,

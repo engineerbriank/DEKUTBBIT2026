@@ -12,13 +12,15 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/units/")({
   head: () => ({
     meta: [
-      { title: "My Units — BBITClassPoint" },
-      { name: "description", content: "Browse every BBIT unit and the material published for it." },
-      { property: "og:title", content: "My Units — BBITClassPoint" },
+      { title: "My Units — StudyLyn" },
+      { name: "description", content: "Browse your DEKUT BBIT units and the learning material published for each." },
+      { property: "og:title", content: "My Units — StudyLyn" },
       {
         property: "og:description",
-        content: "Every BBIT unit with its published notes and papers.",
+        content: "Your DEKUT BBIT units with their published notes and papers.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Units,

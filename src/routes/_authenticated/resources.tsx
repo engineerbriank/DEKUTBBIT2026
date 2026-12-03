@@ -20,13 +20,15 @@ export const Route = createFileRoute("/_authenticated/resources")({
   }),
   head: () => ({
     meta: [
-      { title: "Resources — BBITClassPoint" },
+      { title: "Learning Resources — StudyLyn" },
       {
         name: "description",
-        content: "Search every published BBIT note, past paper, CAT and assignment.",
+        content: "Search published DEKUT BBIT notes, past papers, CATs, and course materials.",
       },
-      { property: "og:title", content: "Resources — BBITClassPoint" },
-      { property: "og:description", content: "Search real course files across all BBIT units." },
+      { property: "og:title", content: "Learning Resources — StudyLyn" },
+      { property: "og:description", content: "Search published course files across your BBIT units." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Resources,
