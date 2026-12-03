@@ -1,7 +1,7 @@
 export type TimedSession = {
   elapsed_seconds: number;
   started_at: string;
-  status: "running" | "paused" | "completed";
+  status: string;
 };
 
 export function elapsedSecondsAt(session: TimedSession, nowMs: number) {

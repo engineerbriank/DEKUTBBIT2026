@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { validateClassDate, validateClassTimeRange } from "./class-event-policy";
-import { elapsedSecondsAt, formatDuration } from "./study-timer";
+import { validateClassDate, validateClassTimeRange } from "./class-event-policy.ts";
+import { elapsedSecondsAt, formatDuration } from "./study-timer.ts";
 
 describe("dated classes and study timer", () => {
   it("accepts a class whose end time follows its start time", () => {
@@ -19,8 +19,12 @@ describe("dated classes and study timer", () => {
   });
 
   it("adds elapsed time only while a session is running", () => {
-    const running = { elapsed_seconds: 120, started_at: "2026-11-06T14:00:00.000Z", status: "running" as const };
-    const paused = { ...running, status: "paused" as const };
+    const running = {
+      elapsed_seconds: 120,
+      started_at: "2026-11-06T14:00:00.000Z",
+      status: "running",
+    };
+    const paused = { ...running, status: "paused" };
     expect(elapsedSecondsAt(running, Date.parse("2026-11-06T14:00:35.000Z"))).toBe(155);
     expect(elapsedSecondsAt(paused, Date.parse("2026-11-06T14:00:35.000Z"))).toBe(120);
   });

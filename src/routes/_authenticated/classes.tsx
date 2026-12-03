@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CalendarDays, Clock3, MapPin } from "lucide-react";
@@ -127,7 +127,7 @@ function ClassesPage() {
         </details>
       ) : null}
       <Button asChild variant="outline" className="mt-6">
-        <a href="/timetable">View weekly timetable</a>
+        <Link to="/timetable">View weekly timetable</Link>
       </Button>
     </AppShell>
   );

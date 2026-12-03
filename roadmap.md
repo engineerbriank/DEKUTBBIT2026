@@ -30,3 +30,13 @@
 - [x] Bundle logo + photos into src/assets so images load on Vercel (fixes logo missing on Vercel)
 - [x] Verify signed-in dashboard desktop + mobile
 - [ ] Remind: Vercel redeploy needs latest commit; email confirmation toggle + redirect URL on own Supabase dashboard
+
+## Academic publishing and student tools (Nov 6)
+- [x] Separate assignment-category documents from general resources and show them on Assignments
+- [x] Add admin structured-assignment publishing and management controls
+- [x] Add dated class publishing with editable details, time, venue, unit and student visibility
+- [x] Add dated classes to student Calendar and shared navigation without replacing the weekly timetable
+- [x] Add private, saved study sessions with start, pause, resume, completion and one-running-session limit
+- [x] Rewrite About around the supplied StudyLyn story, keeping only Brian’s profile
+- [ ] Run focused tests, verify generated routes/build and review changed-page metadata
+- [ ] Commit the finished changes

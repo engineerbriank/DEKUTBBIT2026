@@ -60,6 +60,9 @@ export const changeStudySession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { id: string; action: "pause" | "resume" | "complete" }) => {
     if (!input?.id) throw new Error("Study session is required.");
+    if (!["pause", "resume", "complete"].includes(input.action)) {
+      throw new Error("Choose a valid study-session action.");
+    }
     return input;
   })
   .handler(async ({ data, context }) => {
