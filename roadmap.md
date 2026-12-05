@@ -38,5 +38,6 @@
 - [x] Add dated classes to student Calendar and shared navigation without replacing the weekly timetable
 - [x] Add private, saved study sessions with start, pause, resume, completion and one-running-session limit
 - [x] Rewrite About around the supplied StudyLyn story, keeping only Brian’s profile
-- [ ] Run focused tests, verify generated routes/build and review changed-page metadata
+- [x] Run focused tests, verify generated routes/build and review changed-page metadata
+- [ ] Verify signed-in timer and admin publishing flows — test account creation is blocked by the school-email trigger
 - [ ] Commit the finished changes
