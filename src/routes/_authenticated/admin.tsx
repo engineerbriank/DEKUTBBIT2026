@@ -79,13 +79,13 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — BBITClassPoint" },
+      { title: "Admin — StudyLyn" },
       {
         name: "description",
         content: "Publish resources, units, timetable slots and announcements.",
       },
-      { property: "og:title", content: "Admin — BBITClassPoint" },
-      { property: "og:description", content: "Administrator tools for BBITClassPoint." },
+      { property: "og:title", content: "Admin — StudyLyn" },
+      { property: "og:description", content: "Administrator tools for the DEKUT BBIT 2026 Hub." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -585,7 +585,7 @@ function MembersSection() {
         <div>
           <h2 className="text-lg font-semibold">Members ({data?.length ?? 0})</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Everyone signed up for BBITClassPoint · {adminCount} administrator
+            Everyone signed up for StudyLyn · {adminCount} administrator
             {adminCount === 1 ? "" : "s"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">

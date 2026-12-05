@@ -9,12 +9,12 @@ import { getClassRepOverview } from "@/lib/hub.functions";
 export const Route = createFileRoute("/_authenticated/class-rep")({
   head: () => ({
     meta: [
-      { title: "Class Representative — BBITClassPoint" },
+      { title: "Class Representative — StudyLyn" },
       {
         name: "description",
-        content: "Live BBIT class membership and study activity for the class representative.",
+        content: "Live DEKUT BBIT membership and study activity for the class representative.",
       },
-      { property: "og:title", content: "Class Representative — BBITClassPoint" },
+      { property: "og:title", content: "Class Representative — StudyLyn" },
       { property: "og:description", content: "Live class membership and academic activity." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

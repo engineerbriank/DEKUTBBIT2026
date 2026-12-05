@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { validateClassDate, validateClassTimeRange } from "./class-event-policy.ts";
-import { elapsedSecondsAt, formatDuration } from "./study-timer.ts";
+import { canStartStudySession, elapsedSecondsAt, formatDuration } from "./study-timer.ts";
 
 describe("dated classes and study timer", () => {
   it("accepts a class whose end time follows its start time", () => {
@@ -27,6 +27,11 @@ describe("dated classes and study timer", () => {
     const paused = { ...running, status: "paused" };
     expect(elapsedSecondsAt(running, Date.parse("2026-11-06T14:00:35.000Z"))).toBe(155);
     expect(elapsedSecondsAt(paused, Date.parse("2026-11-06T14:00:35.000Z"))).toBe(120);
+  });
+
+  it("allows at most one running study session per student", () => {
+    expect(canStartStudySession(false)).toBe(true);
+    expect(canStartStudySession(true)).toBe(false);
   });
 
   it("formats long timer durations without wrapping", () => {

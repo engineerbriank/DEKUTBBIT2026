@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { elapsedSecondsAt } from "./study-timer";
+import { canStartStudySession, elapsedSecondsAt } from "./study-timer";
 
 const SESSION_SELECT =
   "id,subject,target_minutes,started_at,paused_at,elapsed_seconds,status,completed_at,created_at";
@@ -39,7 +39,9 @@ export const startStudySession = createServerFn({ method: "POST" })
       .eq("status", "running")
       .maybeSingle();
     if (runningError) throw new Error(runningError.message);
-    if (running) throw new Error("Pause or finish your running session before starting another.");
+    if (!canStartStudySession(Boolean(running))) {
+      throw new Error("Pause or finish your running session before starting another.");
+    }
 
     const { data: session, error } = await context.supabase
       .from("study_sessions")

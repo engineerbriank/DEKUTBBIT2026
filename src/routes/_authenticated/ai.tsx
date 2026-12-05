@@ -35,12 +35,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/ai")({
   head: () => ({
     meta: [
-      { title: "AI Study Assistant — BBITClassPoint" },
+      { title: "AI Study Assistant — StudyLyn" },
       {
         name: "description",
         content: "Ask questions grounded in your own uploaded BBIT study documents.",
       },
-      { property: "og:title", content: "AI Study Assistant — BBITClassPoint" },
+      { property: "og:title", content: "AI Study Assistant — StudyLyn" },
       {
         property: "og:description",
         content: "Real study help grounded in your uploaded material.",

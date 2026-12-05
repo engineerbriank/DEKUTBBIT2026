@@ -4,6 +4,10 @@ export type TimedSession = {
   status: string;
 };
 
+export function canStartStudySession(hasRunningSession: boolean) {
+  return !hasRunningSession;
+}
+
 export function elapsedSecondsAt(session: TimedSession, nowMs: number) {
   if (session.status !== "running") return session.elapsed_seconds;
   const startedAtMs = Date.parse(session.started_at);
