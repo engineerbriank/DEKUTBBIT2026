@@ -40,4 +40,4 @@
 - [x] Rewrite About around the supplied StudyLyn story, keeping only Brian’s profile
 - [x] Run focused tests, verify generated routes/build and review changed-page metadata
 - [ ] Verify signed-in timer and admin publishing flows — test account creation is blocked by the school-email trigger
-- [ ] Commit the finished changes
+- [x] Commit the finished changes
